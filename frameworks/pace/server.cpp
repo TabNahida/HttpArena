@@ -119,6 +119,7 @@ void run()
     app.listen_tls({"0.0.0.0", 8081}, secure);
     auto& h3 = secure.http3.emplace();
     h3.alt_svc_max_age.reset();
+    h3.balance_initial = true;
     auto& limits = h3.server.bounds;
     limits.max_requests_per_connection = keep_alive;
     limits.max_concurrent_streams = limits.max_concurrent_handlers = h3.transport.initial_max_streams_bidi;

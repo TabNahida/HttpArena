@@ -4,8 +4,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         liburing-dev libprotobuf-dev protobuf-compiler xmake && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
-RUN curl -fsSL --retry 3 https://github.com/TabNahida/PACE/archive/refs/tags/v1.5.0-alpha.1.tar.gz -o pace.tar.gz \
-    && echo "c5ec379d1429bada21ece0061fd4e67b2a9fd6bb4c9d1d3aeb080c436c756f7c  pace.tar.gz" | sha256sum -c - \
+RUN curl -fsSL --retry 3 https://github.com/TabNahida/PACE/archive/5e08891e24e33a65b68671db4ad087add9429e3d.tar.gz -o pace.tar.gz \
+    && echo "b8ff0caf8748628562d4708c85dfbb5f91c04f81fb53c6a9e98ae5ff898e3066  pace.tar.gz" | sha256sum -c - \
     && mkdir pace && tar -xf pace.tar.gz --strip-components=1 -C pace
 RUN curl -fsSL --retry 3 https://github.com/ibireme/yyjson/archive/refs/tags/0.12.0.tar.gz -o yyjson.tar.gz \
     && echo "b16246f617b2a136c78d73e5e2647c6f1de1313e46678062985bdcf1f40bb75d  yyjson.tar.gz" | sha256sum -c - \
