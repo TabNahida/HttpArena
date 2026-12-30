@@ -2347,7 +2347,7 @@
   },
   "PACE": {
     "dir": "pace",
-    "description": "C++20 HTTP engine using a PACE router per worker, SO_REUSEPORT, io_uring with epoll fallback, and native TLS and QUIC. Uses yyjson, libdeflate and Protobuf Lite.",
+    "description": "C++20 HTTP engine using PACE http::app, HTTP/1 connection rebalancing, io_uring with epoll fallback, and native TLS and QUIC. Uses yyjson, ISA-L gzip and Protobuf Lite.",
     "repo": "https://github.com/TabNahida/PACE",
     "type": "engine",
     "engine": "PACE"
