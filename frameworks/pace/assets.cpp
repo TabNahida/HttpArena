@@ -50,10 +50,13 @@ double quality(std::string_view encodings, std::string_view coding) {
 }
 
 // Keep all file access, range handling and validators in PACE. The mounted
-// directory includes precompressed siblings for text assets. No file contents
-// or path lookups survive the request.
+// directory includes precompressed siblings for text assets. PACE checks the
+// current file identity on each cache hit.
 pace::task<http::response> asset(http::request request) {
-    static const pace::gateway::static_files files("/static", "/data/static");
+    static const pace::gateway::static_files files(
+        "/static", "/data/static",
+        {.cache = {.max_bytes = 32 * 1024 * 1024, .max_entries = 256}, .revalidate = true,
+         .share_cached_body = true});
     auto path = std::string_view(request.target).substr(0, request.target.find('?'));
     auto type = media_type(path);
     bool webp = path.ends_with(".webp");
